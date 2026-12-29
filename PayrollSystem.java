@@ -49,7 +49,7 @@ public double calculateTax() {
     return calculateNetSalary() * TAX_RATE;
 }
 
-// Comparable: Sort by Net Salary (Descending)
+)
 @Override
 public int compareTo(Employee other) {
 
@@ -59,7 +59,7 @@ public int compareTo(Employee other) {
     );
 }
 
-// Getters
+
 public String getId() {
     return id;
 }
@@ -93,7 +93,7 @@ class FullTimeEmployee extends Employee {
 
 private double allowance;
 
-// Constructor
+
 public FullTimeEmployee(String id, String name,
                         double baseSalary,
                         LocalDate joinDate,
@@ -126,7 +126,7 @@ class ContractorEmployee extends Employee {
 private int hourlyRate;
 private int hoursWorked;
 
-// Constructor
+
 public ContractorEmployee(String id, String name,
                           LocalDate joinDate,
                           int hourlyRate,
