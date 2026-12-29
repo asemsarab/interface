@@ -145,7 +145,7 @@ public double calculateNetSalary() {
     return hourlyRate * hoursWorked;
 }
 
-// Calculate Bonus: $500 if Performance > 4.0
+
 @Override
 public double calculateBonus(double performanceScore) {
 
@@ -260,7 +260,7 @@ public static void main(String[] args) {
       
         totalTax += emp.calculateTax();
 
-        // Calculate Bonus
+    
         totalBonus += emp.calculateBonus(
                 scores.get(emp)
         );
