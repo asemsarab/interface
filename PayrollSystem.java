@@ -2,10 +2,8 @@
 import java.time.LocalDate;
 import java.util.*;
 
-// ==========================================
-// 1. INTERFACE: Taxable
-// واجهة حساب الضرائب
-// ==========================================
+
+
 
 interface Taxable {
 
@@ -14,21 +12,14 @@ double TAX_RATE = 0.15;
 double calculateTax();
 }
 
-// ==========================================
-// 2. INTERFACE: BonusCalculable
-// واجهة حساب المكافآت
-// ==========================================
+
 
 interface BonusCalculable {
 
 double calculateBonus(double performanceScore);
 }
 
-// ==========================================
-// 3. ABSTRACT CLASS: Employee
-// تطبيق الواجهات الثلاث
-// Encapsulation + Comparable
-// ==========================================
+
 
 abstract class Employee implements
 Comparable<Employee>, Taxable, BonusCalculable {
@@ -38,7 +29,7 @@ private String name;
 protected double baseSalary;
 private LocalDate joinDate;
 
-// Constructor
+
 public Employee(String id, String name,
                 double baseSalary, LocalDate joinDate) {
 
@@ -48,10 +39,10 @@ public Employee(String id, String name,
     this.joinDate = joinDate;
 }
 
-// Abstract Method
+
 public abstract double calculateNetSalary();
 
-// Calculate Tax
+
 @Override
 public double calculateTax() {
 
@@ -85,7 +76,7 @@ public LocalDate getJoinDate() {
     return joinDate;
 }
 
-// toString Method
+
 @Override
 public String toString() {
 
@@ -96,10 +87,7 @@ public String toString() {
 }
 }
 
-// ==========================================
-// 4. CLASS: FullTimeEmployee
-// Inheritance + Method Overriding
-// ==========================================
+
 
 class FullTimeEmployee extends Employee {
 
@@ -116,14 +104,14 @@ public FullTimeEmployee(String id, String name,
     this.allowance = allowance;
 }
 
-// Calculate Net Salary
+
 @Override
 public double calculateNetSalary() {
 
     return baseSalary + allowance;
 }
 
-// Calculate Bonus: 10% of Base Salary
+
 @Override
 public double calculateBonus(double performanceScore) {
 
@@ -131,10 +119,7 @@ public double calculateBonus(double performanceScore) {
 }
 }
 
-// ==========================================
-// 5. CLASS: ContractorEmployee
-// Inheritance + Method Overriding
-// ==========================================
+
 
 class ContractorEmployee extends Employee {
 
@@ -153,7 +138,7 @@ public ContractorEmployee(String id, String name,
     this.hoursWorked = hoursWorked;
 }
 
-// Calculate Net Salary
+
 @Override
 public double calculateNetSalary() {
 
@@ -172,22 +157,18 @@ public double calculateBonus(double performanceScore) {
 }
 }
 
-// ==========================================
-// 6. CLASS: PayrollSystem
-// Main Method + Polymorphism
-// ==========================================
+
 
 public class PayrollSystem {
 
 public static void main(String[] args) {
 
-    // 1. Create Employee List
-    // Polymorphism
+  
 
     List<Employee> employees = new ArrayList<>();
 
 
-    // 2. Create Different Employees
+  
 
     Employee e1 = new FullTimeEmployee(
             "101", "Ahmed",
@@ -216,7 +197,7 @@ public static void main(String[] args) {
     );
 
 
-    // Add Employees to List
+   
 
     employees.add(e1);
     employees.add(e2);
@@ -224,7 +205,7 @@ public static void main(String[] args) {
     employees.add(e4);
 
 
-    // 3. Store Performance Scores
+ 
 
     Map<Employee, Double> scores = new HashMap<>();
 
@@ -234,9 +215,7 @@ public static void main(String[] args) {
     scores.put(e4, 4.8);
 
 
-    // 4. Sort Using Comparable
-    // Collections.sort()
-    // Highest Salary to Lowest Salary
+  
 
     Collections.sort(employees);
 
@@ -248,9 +227,7 @@ public static void main(String[] args) {
     }
 
 
-    // 5. Sort Using Custom Comparator
-    // Sort Employees by Join Date
-    // Oldest to Newest
+   
 
     Comparator<Employee> joinDateComparator =
             new Comparator<Employee>() {
@@ -274,14 +251,13 @@ public static void main(String[] args) {
     }
 
 
-    // 6. Calculate Total Taxes and Bonuses
 
     double totalTax = 0;
     double totalBonus = 0;
 
     for (Employee emp : employees) {
 
-        // Calculate Tax
+      
         totalTax += emp.calculateTax();
 
         // Calculate Bonus
@@ -291,7 +267,7 @@ public static void main(String[] args) {
     }
 
 
-    // 7. Display Final Payroll Report
+   
 
     System.out.println("\n=== Payroll Summary ===");
 
